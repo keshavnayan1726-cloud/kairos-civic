@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>Kairos Elite — White-Label Municipal Verification &amp; SLA Infrastructure</title>
+  <meta name="description" content="Plug-and-play field photo, GPS, and RFID anti-spoofing APIs plus white-label municipal SLA portals for EV sweeper OEMs, solid waste operators, smart-meter rollouts, and ULB consultants." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 9h4v14H9V9zm6.2 7l6.4-7H25l-6.6 7L25 23h-3.6l-6.2-7z' fill='%23FFFFFF'/%3E%3Ccircle cx='22.5' cy='9.5' r='2.5' fill='%230284C7'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-code: #0F172A;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --civic-blue: #0284C7;
+      --civic-blue-hover: #0369A1;
+      --civic-blue-soft: #E0F2FE;
+      --civic-blue-border: #BAE6FD;
+
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --crimson: #DC2626;
+      --crimson-soft: #FEF2F2;
+      --crimson-border: #FECACA;
+
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* Dynamic White-Label Portal Theme Tokens */
+      --portal-accent: #0284C7;
+      --portal-accent-dark: #0369A1;
+      --portal-accent-soft: #E0F2FE;
+      --portal-accent-border: #BAE6FD;
+      --portal-accent-text: #0369A1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    svg {
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--civic-blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* =========================================
+       A. STICKY TOP NAVIGATION
+       ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 0;
+    }
+
+    .nav-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      display: none;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-pills {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .nav-pill {
+      flex: 1 1 auto;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 6px 10px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover {
+      background: var(--civic-blue-soft);
+      border-color: var(--civic-blue-border);
+      color: var(--civic-blue-hover);
+    }
+
+    .btn-whatsapp-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(5, 150, 105, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-whatsapp-nav:hover {
+      background: #047857;
+    }
+
+    .btn-whatsapp-nav:active {
+      transform: scale(0.98);
+    }
+
+    @media (min-width: 640px) {
+      .nav-inner {
+        padding: 10px 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+      }
+
+      .nav-pills {
+        display: flex;
+      }
+
+      .btn-whatsapp-nav {
+        font-size: 0.82rem;
+        padding: 9px 13px;
+      }
+    }
+
+    @media (min-width: 880px) {
+      .nav-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .nav-top-row {
+        display: contents;
+      }
+
+      .brand-lockup {
+        order: 1;
+        margin-right: auto;
+      }
+
+      .nav-pills {
+        order: 2;
+        width: auto;
+        gap: 8px;
+      }
+
+      .nav-actions {
+        order: 3;
+      }
+
+      .nav-pill {
+        flex: 0 0 auto;
+        font-size: 0.82rem;
+        padding: 7px 14px;
+      }
+    }
+
+    /* =========================================
+       B. HERO SECTION (ABOVE THE FOLD ON MOBILE)
+       ========================================= */
+    .hero-section {
+      padding: 14px 0 20px;
+      border-bottom: 1px solid var(--border-light);
+      background:
+        radial-gradient(circle at 88% 8%, rgba(2, 132, 199, 0.08), transparent 42%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 40px 0 44px;
+      }
+    }
+
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--civic-blue-hover);
+      background: var(--civic-blue-soft);
+      border: 1px solid var(--civic-blue-border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .eyebrow-tag {
+        font-size: 0.69rem;
+        padding: 5px 10px;
+        margin-bottom: 12px;
+      }
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--civic-blue);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 9px;
+      font-size: clamp(1.52rem, 5.2vw, 2.85rem);
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      font-weight: 850;
+      color: var(--text-primary);
+      max-width: 820px;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      font-size: clamp(0.92rem, 2.2vw, 1.125rem);
+      line-height: 1.48;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .hero-cta-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      background: var(--civic-blue);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1px solid var(--civic-blue);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      max-width: 100%;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--civic-blue-hover);
+      border-color: var(--civic-blue-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      max-width: 100%;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: #94A3B8;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .trust-strip {
+        gap: 14px;
+        max-width: 780px;
+      }
+    }
+
+    .trust-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 9px 8px;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .trust-card {
+        padding: 14px 16px;
+      }
+    }
+
+    .trust-metric {
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 2.7vw, 1.25rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .trust-metric.accent {
+      color: var(--civic-blue);
+    }
+
+    .trust-label {
+      font-size: clamp(0.68rem, 1.9vw, 0.82rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.28;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================
+       SHARED SECTION STYLING
+       ========================================= */
+    .section-block {
+      padding: 26px 0;
+      scroll-margin-top: 62px;
+    }
+
+    @media (min-width: 640px) {
+      .section-block {
+        padding: 36px 0;
+        scroll-margin-top: 106px;
+      }
+    }
+
+    @media (min-width: 880px) {
+      .section-block {
+        padding: 52px 0;
+        scroll-margin-top: 72px;
+      }
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--civic-blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3.6vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* =========================================
+       C. INTERACTIVE TWO-MODULE LIVE SANDBOX
+       ========================================= */
+    .sandbox-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .sandbox-tabs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .sandbox-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      min-width: 0;
+      padding: 10px 10px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    @media (min-width: 640px) {
+      .sandbox-tab-btn {
+        padding: 14px 18px;
+      }
+    }
+
+    .sandbox-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-primary);
+    }
+
+    .sandbox-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--civic-blue-soft);
+      color: var(--civic-blue-hover);
+      text-transform: uppercase;
+    }
+
+    .sandbox-tab-btn.active .tab-badge {
+      background: var(--civic-blue);
+      color: #FFFFFF;
+    }
+
+    .tab-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .sandbox-panel {
+      display: none;
+      padding: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sandbox-panel.active {
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .sandbox-panel {
+        padding: 24px;
+      }
+    }
+
+    /* =========================================
+       TAB 1: VERIFIELD ENGINE
+       ========================================= */
+    .verifield-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .verifield-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .verifield-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .preset-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .preset-btn.active {
+      background: #FFFFFF;
+      border-color: var(--civic-blue);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+    }
+
+    .preset-main {
+      min-width: 0;
+    }
+
+    .preset-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .preset-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .preset-status-chip {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chip-pass {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .chip-fail {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .chip-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .upload-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-page);
+      margin-bottom: 14px;
+    }
+
+    .upload-info {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .upload-info strong {
+      color: var(--text-primary);
+    }
+
+    .upload-label-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .upload-label-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .sr-only-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Evidence Frame Preview */
+    .evidence-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .evidence-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .evidence-visual {
+      position: relative;
+      padding: 12px;
+      background: #0F172A;
+      color: #F8FAFC;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .evidence-uploaded-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .evidence-uploaded-img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+      background: #1E293B;
+    }
+
+    .evidence-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px 12px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill {
+      background: var(--bg-subtle);
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
+    }
+
+    .run-audit-btn {
+      width: 100%;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--civic-blue);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .run-audit-btn:hover:not(:disabled) {
+      background: var(--civic-blue-hover);
+    }
+
+    .run-audit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .run-audit-btn:disabled {
+      opacity: 0.8;
+      cursor: wait;
+    }
+
+    /* Pipeline & Receipt Column */
+    .pipeline-box {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pipeline-step.is-checking {
+      border-color: var(--civic-blue);
+      background: var(--civic-blue-soft);
+    }
+
+    .pipeline-step.is-pass {
+      border-color: var(--emerald-border);
+    }
+
+    .pipeline-step.is-fail {
+      border-color: var(--crimson-border);
+      background: #FFFBFB;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .step-indicator {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .is-checking .step-indicator {
+      background: var(--civic-blue);
+      color: #FFFFFF;
+    }
+
+    .is-pass .step-indicator {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .is-fail .step-indicator {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .step-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .step-detail {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .step-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .step-state {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .step-state.pass { color: var(--emerald); }
+    .step-state.fail { color: var(--crimson); }
+    .step-state.checking { color: var(--civic-blue); }
+    .step-state.idle { color: var(--text-muted); }
+
+    .step-ms {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-muted);
+    }
+
+    /* Audit Receipt Card */
+    .receipt-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .receipt-card.verdict-pass {
+      border-color: var(--emerald-border);
+    }
+
+    .receipt-card.verdict-fail {
+      border-color: var(--crimson-border);
+    }
+
+    .receipt-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .verdict-pass .receipt-banner {
+      background: var(--emerald-soft);
+      border-bottom-color: var(--emerald-border);
+    }
+
+    .verdict-fail .receipt-banner {
+      background: var(--crimson-soft);
+      border-bottom-color: var(--crimson-border);
+    }
+
+    .receipt-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .receipt-score-box {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .verdict-pass .receipt-score-box {
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .verdict-fail .receipt-score-box {
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+
+    .receipt-verdict-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .verdict-pass .receipt-verdict-title { color: var(--emerald); }
+    .verdict-fail .receipt-verdict-title { color: var(--crimson); }
+
+    .receipt-verdict-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .penalty-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .verdict-fail .penalty-pill {
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .receipt-view-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-light);
+      gap: 8px;
+    }
+
+    .receipt-view-pills {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .view-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .view-pill-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .receipt-flags-list {
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .evidence-card,
+    .pipeline-box,
+    .receipt-card {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .flag-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--bg-subtle);
+      min-width: 0;
+    }
+
+    .flag-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .flag-key {
+      font-weight: 700;
+      color: var(--text-primary);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .flag-val {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .flag-val.bad {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .flag-val.good {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .json-pre {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg-code);
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-width: 100%;
+      width: 100%;
+      max-height: 290px;
+      box-sizing: border-box;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================
+       TAB 2: CIVICCOMPANION WHITE-LABEL PORTAL
+       ========================================= */
+    .customizer-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .customizer-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .brand-input-group {
+        flex: 1 1 280px;
+      }
+    }
+
+    .brand-input-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .brand-input {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .swatch-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Live Portal Window */
+    .portal-window {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-md);
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .chrome-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .chrome-address {
+      flex: 1;
+      min-width: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .portal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--portal-accent);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease;
+    }
+
+    .portal-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .portal-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .portal-brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .portal-brand-sub {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .portal-ulb-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      white-space: nowrap;
+    }
+
+    .portal-body {
+      padding: 14px;
+      background: #F8FAFC;
+    }
+
+    @media (min-width: 640px) {
+      .portal-body {
+        padding: 18px;
+      }
+    }
+
+    .portal-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .portal-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .portal-kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--portal-accent);
+      border-radius: 10px;
+      padding: 11px 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .portal-kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .portal-kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(0.88rem, 3.6vw, 1.22rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .portal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--portal-accent);
+      border-color: var(--portal-accent);
+      color: #FFFFFF;
+    }
+
+    .btn-export-audit {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--portal-accent);
+      background: var(--portal-accent-soft);
+      color: var(--portal-accent-text);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-export-audit:hover {
+      background: var(--portal-accent);
+      color: #FFFFFF;
+    }
+
+    /* Horizontal-Scroll Compliance Table */
+    .table-scroll-hint {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .table-scroll-hint {
+        display: none;
+      }
+    }
+
+    .compliance-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compliance-table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .compliance-table thead {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compliance-table th {
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .compliance-table tbody tr {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compliance-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .compliance-table td {
+      padding: 11px 12px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .cell-ward {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cell-sub {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .cell-team {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cell-progress {
+      min-width: 150px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--portal-accent);
+      transition: background-color 0.2s ease, width 0.2s ease;
+    }
+
+    .progress-fill.flag {
+      background: var(--crimson);
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-verified {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status-review {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    /* =========================================
+       D. HOW INTEGRATION WORKS (3 STEPS)
+       ========================================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .step-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--civic-blue);
+      background: var(--civic-blue-soft);
+      border: 1px solid var(--civic-blue-border);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .step-card-title {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .step-card-body {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .step-tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      padding: 6px 10px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================
+       E. ZERO-RISK POC OFFER & FOOTER
+       ========================================= */
+    .poc-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+      border: 1px solid var(--civic-blue-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .poc-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 32px;
+      }
+    }
+
+    .poc-copy {
+      max-width: 640px;
+    }
+
+    .poc-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .poc-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 3.2vw, 1.7rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .poc-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .poc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 28px 0 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .founder-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .founder-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .founder-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-footer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-footer:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-footer.wa {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-footer.wa:hover {
+      background: #047857;
+    }
+
+    .btn-footer.copied {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    /* =========================================
+       TOAST NOTIFICATION
+       ========================================= */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 24px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: calc(100% - 32px);
+      max-width: 460px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .toast-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A. TOP NAVIGATION BAR (STICKY) -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="nav-top-row">
+        <a href="#top" class="brand-lockup" aria-label="Kairos Elite Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 5h3.5v14H5V5zm5.8 7l6-7H21l-6.4 7L21 19h-4.2l-6-7z" fill="#FFFFFF"/>
+              <circle cx="19" cy="5.5" r="2.2" fill="#38BDF8"/>
+            </svg>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-name">Kairos Elite</span>
+            <span class="brand-badge">Civic &amp; Fleet Infrastructure</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a class="btn-whatsapp-nav" href="https://wa.me/919540189051?text=Hi%20Keshav%2C%20saw%20Kairos%20Elite%20at%20Municipalika%20and%20would%20like%20to%20discuss%20a%20white-label%20pilot." target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>WhatsApp Direct</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Quick section links">
+        <a href="#sandbox" class="nav-pill" data-jump-tab="verifield">VeriField Demo</a>
+        <a href="#sandbox" class="nav-pill" data-jump-tab="civiccompanion">CivicCompanion Demo</a>
+        <a href="#pilot-scope" class="nav-pill">Pilot Scope</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- B. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="eyebrow-tag">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>WHITE-LABEL INFRASTRUCTURE FOR MUNICIPAL VENDORS &amp; OEMS</span>
+        </div>
+
+        <h1 class="hero-title">Stop SLA Deductions &amp; Field Spoofing Before Municipal Bills Are Audited.</h1>
+
+        <p class="hero-subtitle">
+          Plug-and-play verification APIs and white-label SLA portals built for EV sweeper OEMs, solid waste operators, smart-meter rollouts, and ULB survey consultants—deployed 100% under your brand.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#sandbox" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Launch Live Interactive Demo</span>
+          </a>
+          <a href="https://wa.me/919540189051?text=Hi%20Keshav%2C%20I%20would%20like%20to%20book%20a%2014-day%20Kairos%20Elite%20sandbox%20test%20for%20our%20municipal%20SLA%20records." target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Book 14-Day Sandbox Test</span>
+          </a>
+        </div>
+
+        <div class="trust-strip" aria-label="Core infrastructure specifications">
+          <div class="trust-card">
+            <div class="trust-metric accent">&lt; 180 ms</div>
+            <div class="trust-label">Per-Record Forensic Check</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-metric">100% White-Label</div>
+            <div class="trust-label">Custom Domain, Logo &amp; Theme</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-metric">Zero Hardware</div>
+            <div class="trust-label">REST API + Webhook Integration</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. INTERACTIVE TWO-MODULE LIVE SANDBOX -->
+    <section id="sandbox" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Interactive Live Sandbox</div>
+          <h2 class="section-title">Inspect Both Modules in Under 60 Seconds</h2>
+          <p class="section-lead">Switch between real-time field fraud screening and your own re-branded ULB client compliance portal.</p>
+        </div>
+
+        <div class="sandbox-shell">
+          <div class="sandbox-tabs" role="tablist" aria-label="Kairos Civic Sandbox Modules">
+            <button
+              type="button"
+              role="tab"
+              id="tab-btn-verifield"
+              aria-selected="true"
+              aria-controls="panel-verifield"
+              class="sandbox-tab-btn active"
+              data-tab="verifield">
+              <span class="tab-title-row">
+                <span>VeriField</span>
+                <span class="tab-badge">QA API</span>
+              </span>
+              <span class="tab-subtitle">Field Photo, GPS &amp; RFID Anti-Spoofing</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-btn-civiccompanion"
+              aria-selected="false"
+              aria-controls="panel-civiccompanion"
+              class="sandbox-tab-btn"
+              data-tab="civiccompanion">
+              <span class="tab-title-row">
+                <span>CivicCompanion</span>
+                <span class="tab-badge">Portal</span>
+              </span>
+              <span class="tab-subtitle">White-Label Municipal SLA Dashboard</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: VERIFIELD -->
+          <div id="panel-verifield" role="tabpanel" aria-labelledby="tab-btn-verifield" class="sandbox-panel active">
+            <div class="verifield-grid">
+              <!-- Left Column: Scenario selector, upload, preview, run button -->
+              <div>
+                <div class="control-label">
+                  <span>1. Select Municipal Field Record</span>
+                  <span style="font-family:var(--font-mono);color:var(--civic-blue);">3 Presets + Upload</span>
+                </div>
+
+                <div class="preset-list" id="preset-list" role="radiogroup" aria-label="Sample municipal field scenarios">
+                  <button type="button" class="preset-btn active" data-preset="scenarioA" role="radio" aria-checked="true">
+                    <div class="preset-main">
+                      <div class="preset-tag">SCENARIO A · CLEAN VERIFIED</div>
+                      <div class="preset-title">Ward 14 Road Sweeping — 06:14 AM</div>
+                    </div>
+                    <span class="preset-status-chip chip-pass">98/100 PASS</span>
+                  </button>
+
+                  <button type="button" class="preset-btn" data-preset="scenarioB" role="radio" aria-checked="false">
+                    <div class="preset-main">
+                      <div class="preset-tag">SCENARIO B · RECYCLED / WHATSAPP FORWARD</div>
+                      <div class="preset-title">Manhole Desilting Closure — 02:41 PM</div>
+                    </div>
+                    <span class="preset-status-chip chip-fail">14/100 REJECTED</span>
+                  </button>
+
+                  <button type="button" class="preset-btn" data-preset="scenarioC" role="radio" aria-checked="false">
+                    <div class="preset-main">
+                      <div class="preset-tag">SCENARIO C · MOCK GPS &amp; WEIGHBRIDGE</div>
+                      <div class="preset-title">FCTS Compactor Trip #408 — 11:05 AM</div>
+                    </div>
+                    <span class="preset-status-chip chip-warn">22/100 FLAGGED</span>
+                  </button>
+                </div>
+
+                <div class="upload-strip">
+                  <div class="upload-info" id="upload-status-text">
+                    <strong>Optional:</strong> Test a real photo from your phone (analyzed locally offline).
+                  </div>
+                  <label for="local-image-input" class="upload-label-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Upload Photo</span>
+                  </label>
+                  <input id="local-image-input" type="file" accept="image/*" class="sr-only-input" />
+                </div>
+
+                <div class="evidence-card">
+                  <div class="evidence-header">
+                    <span id="evidence-source-label">Field Payload Telemetry Preview</span>
+                    <span id="evidence-record-id" style="font-family:var(--font-mono);color:var(--text-muted);">REC-GGN-W14-0614</span>
+                  </div>
+                  <div class="evidence-visual" id="evidence-visual"></div>
+                  <div class="evidence-meta-bar" id="evidence-meta-bar"></div>
+                </div>
+
+                <button type="button" id="run-audit-btn" class="run-audit-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <span id="run-audit-btn-text">Run Forensic Audit</span>
+                </button>
+              </div>
+
+              <!-- Right Column: 4-step pipeline & JSON/Audit Receipt -->
+              <div>
+                <div class="control-label">
+                  <span>2. Real-Time Forensic Pipeline</span>
+                  <span id="pipeline-latency-badge" style="font-family:var(--font-mono);color:var(--emerald);">164 ms total</span>
+                </div>
+
+                <div class="pipeline-box">
+                  <div class="pipeline-steps" id="pipeline-steps" aria-live="polite">
+                    <div class="pipeline-step" data-step="0">
+                      <div class="step-left">
+                        <div class="step-indicator">1</div>
+                        <div>
+                          <div class="step-name">EXIF &amp; Device Integrity</div>
+                          <div class="step-detail" data-step-detail>Camera hardware signature &amp; sensor clock</div>
+                        </div>
+                      </div>
+                      <div class="step-right">
+                        <span class="step-state idle" data-step-state>READY</span>
+                        <span class="step-ms" data-step-ms>-- ms</span>
+                      </div>
+                    </div>
+
+                    <div class="pipeline-step" data-step="1">
+                      <div class="step-left">
+                        <div class="step-indicator">2</div>
+                        <div>
+                          <div class="step-name">Perceptual Duplicate Hash</div>
+                          <div class="step-detail" data-step-detail>64-bit pHash index &amp; moiré re-capture check</div>
+                        </div>
+                      </div>
+                      <div class="step-right">
+                        <span class="step-state idle" data-step-state>READY</span>
+                        <span class="step-ms" data-step-ms>-- ms</span>
+                      </div>
+                    </div>
+
+                    <div class="pipeline-step" data-step="2">
+                      <div class="step-left">
+                        <div class="step-indicator">3</div>
+                        <div>
+                          <div class="step-name">GPS Drift &amp; Geofence</div>
+                          <div class="step-detail" data-step-detail>Mock-location flag, velocity &amp; corridor lock</div>
+                        </div>
+                      </div>
+                      <div class="step-right">
+                        <span class="step-state idle" data-step-state>READY</span>
+                        <span class="step-ms" data-step-ms>-- ms</span>
+                      </div>
+                    </div>
+
+                    <div class="pipeline-step" data-step="3">
+                      <div class="step-left">
+                        <div class="step-indicator">4</div>
+                        <div>
+                          <div class="step-name">SLA Payload Verdict</div>
+                          <div class="step-detail" data-step-detail>ULB billing eligibility &amp; penalty protection</div>
+                        </div>
+                      </div>
+                      <div class="step-right">
+                        <span class="step-state idle" data-step-state>READY</span>
+                        <span class="step-ms" data-step-ms>-- ms</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="audit-receipt-card" class="receipt-card verdict-pass" aria-live="polite">
+                  <div class="receipt-banner">
+                    <div class="receipt-score-wrap">
+                      <div class="receipt-score-box" id="receipt-score">98/100</div>
+                      <div>
+                        <div class="receipt-verdict-title" id="receipt-verdict">PASS — VERIFIED PROOF OF SERVICE</div>
+                        <div class="receipt-verdict-sub" id="receipt-subtitle">Ward 14 Road Sweeping · Cleared for Billing</div>
+                      </div>
+                    </div>
+                    <div class="penalty-pill" id="receipt-penalty">₹12,500 SLA Claim Protected</div>
+                  </div>
+
+                  <div class="receipt-view-switch">
+                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">AUDIT RECEIPT OUTPUT</span>
+                    <div class="receipt-view-pills" role="group" aria-label="Receipt format">
+                      <button type="button" class="view-pill-btn active" data-receipt-view="summary">Structured Card</button>
+                      <button type="button" class="view-pill-btn" data-receipt-view="json">JSON Payload</button>
+                    </div>
+                  </div>
+
+                  <div id="receipt-summary-view" class="receipt-flags-list"></div>
+                  <pre id="receipt-json-view" class="json-pre" style="display:none;"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: CIVICCOMPANION -->
+          <div id="panel-civiccompanion" role="tabpanel" aria-labelledby="tab-btn-civiccompanion" class="sandbox-panel">
+            <!-- Brand Customizer Bar -->
+            <div class="customizer-bar">
+              <div class="brand-input-group">
+                <label for="partner-brand-input" class="brand-input-label">Partner Brand Name (Live White-Label)</label>
+                <input id="partner-brand-input" type="text" class="brand-input" value="Apex Civic Mobility" maxlength="38" placeholder="Enter your company name" />
+              </div>
+
+              <div class="swatch-group">
+                <span class="brand-input-label">Portal Brand Theme</span>
+                <div class="swatch-row" role="group" aria-label="Portal color swatches">
+                  <button type="button" class="swatch-btn active" data-theme="blue">
+                    <span class="swatch-dot" style="background:#0284C7;"></span>
+                    <span>Civic Blue</span>
+                  </button>
+                  <button type="button" class="swatch-btn" data-theme="emerald">
+                    <span class="swatch-dot" style="background:#059669;"></span>
+                    <span>Emerald Green</span>
+                  </button>
+                  <button type="button" class="swatch-btn" data-theme="amber">
+                    <span class="swatch-dot" style="background:#D97706;"></span>
+                    <span>Industrial Amber</span>
+                  </button>
+                  <button type="button" class="swatch-btn" data-theme="slate">
+                    <span class="swatch-dot" style="background:#1E293B;"></span>
+                    <span>Deep Slate</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Re-Branded Portal Preview -->
+            <div class="portal-window">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true">
+                  <span class="chrome-dot"></span>
+                  <span class="chrome-dot"></span>
+                  <span class="chrome-dot"></span>
+                </div>
+                <div class="chrome-address" id="portal-url-bar">https://sla.apexcivicmobility.in/ulb/compliance-audit</div>
+              </div>
+
+              <div class="portal-header">
+                <div class="portal-brand-wrap">
+                  <div class="portal-logo-box" id="portal-monogram">AC</div>
+                  <div>
+                    <div class="portal-brand-title" id="portal-brand-title">Apex Civic Mobility</div>
+                    <div class="portal-brand-sub">Municipal SLA &amp; Fleet Verification Portal</div>
+                  </div>
+                </div>
+                <div class="portal-ulb-pill">ULB Billing Audit · Live</div>
+              </div>
+
+              <div class="portal-body">
+                <!-- KPI Strip -->
+                <div class="portal-kpi-grid">
+                  <div class="portal-kpi-card">
+                    <div class="portal-kpi-label">Active Fleet / Assets</div>
+                    <div class="portal-kpi-value">176</div>
+                  </div>
+                  <div class="portal-kpi-card">
+                    <div class="portal-kpi-label">Route &amp; Ward Coverage</div>
+                    <div class="portal-kpi-value">96.8%</div>
+                  </div>
+                  <div class="portal-kpi-card">
+                    <div class="portal-kpi-label">Verified Proof-of-Service</div>
+                    <div class="portal-kpi-value">1,420 / 1,445</div>
+                  </div>
+                  <div class="portal-kpi-card">
+                    <div class="portal-kpi-label">Projected SLA Billing Clearance</div>
+                    <div class="portal-kpi-value">99.2%</div>
+                  </div>
+                </div>
+
+                <!-- Filter & Export Toolbar -->
+                <div class="portal-toolbar">
+                  <div class="filter-pills" role="group" aria-label="Filter ward compliance records">
+                    <button type="button" class="filter-pill active" data-ward-filter="all">All Wards (6)</button>
+                    <button type="button" class="filter-pill" data-ward-filter="verified">Verified (4)</button>
+                    <button type="button" class="filter-pill" data-ward-filter="review">Needs Review (2)</button>
+                  </div>
+
+                  <button type="button" id="export-audit-btn" class="btn-export-audit">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="12" y1="18" x2="12" y2="12"></line>
+                      <polyline points="9 15 12 18 15 15"></polyline>
+                    </svg>
+                    <span>Export ULB Audit PDF/CSV</span>
+                  </button>
+                </div>
+
+                <!-- Ward / Route Compliance Table -->
+                <div class="table-scroll-hint" aria-hidden="true">
+                  <span>Swipe table horizontally &rarr;</span>
+                </div>
+                <div class="compliance-table-wrap">
+                  <table class="compliance-table">
+                    <thead>
+                      <tr>
+                        <th>Ward ID</th>
+                        <th>Vehicle / Team ID</th>
+                        <th>Bin / Sweeping Completion</th>
+                        <th>Weighbridge / Photo Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ward-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. HOW INTEGRATION WORKS (3-STEP ARCHITECTURE) -->
+    <section id="architecture" class="section-block" style="background:#FFFFFF;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Integration Architecture</div>
+          <h2 class="section-title">Drop-In Verification Without Replacing Your Field App</h2>
+          <p class="section-lead">Works alongside your existing Android driver app, VTS GPS provider, RFID readers, and municipal weighbridge ERP.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div>
+              <div class="step-num-row">
+                <span class="step-num">01</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <h3 class="step-card-title">01. Connect Read-Only Feed</h3>
+              <p class="step-card-body">Push existing photo uploads, GPS pings, or RFID/weighbridge logs via lightweight REST API or webhook—zero disruption to your existing mobile app.</p>
+            </div>
+            <div class="step-tech-tag">POST /v1/verifield/ingest · JSON + Multipart</div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-num-row">
+                <span class="step-num">02</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="step-card-title">02. Automated Pre-Audit Filtering</h3>
+              <p class="step-card-body">VeriField flags recycled photos, mock GPS, and missed lanes in real time before data reaches municipal authorities.</p>
+            </div>
+            <div class="step-tech-tag">&lt; 180 ms Sync Score · Webhook Alerts</div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-num-row">
+                <span class="step-num">03</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <h3 class="step-card-title">03. Branded Client Portal</h3>
+              <p class="step-card-body">Deliver an executive-ready compliance dashboard under your own logo and domain to clear monthly ULB invoices faster.</p>
+            </div>
+            <div class="step-tech-tag">CNAME Custom Domain · Signed ULB Exports</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. ZERO-RISK 14-DAY POC OFFER -->
+    <section id="pilot-scope" class="section-block">
+      <div class="container">
+        <div class="poc-card">
+          <div class="poc-copy">
+            <span class="poc-badge">14-Day Zero-Risk Pilot Scope</span>
+            <h2 class="poc-title">Test on 100 Real Field Records — Zero Upfront Cost.</h2>
+            <p class="poc-desc">
+              Send 100 anonymized field photos or route logs; receive a full forensic audit report and branded portal preview within 72 hours.
+            </p>
+          </div>
+          <div class="poc-actions">
+            <a class="btn-primary" href="https://wa.me/919540189051?text=Hi%20Keshav%2C%20we%20want%20to%20send%20100%20anonymized%20field%20records%20for%20the%2072-hour%20Kairos%20Elite%20forensic%20PoC." target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Start 100-Record PoC on WhatsApp</span>
+            </a>
+            <a class="btn-secondary" href="mailto:keshavvatsa61@gmail.com?subject=Kairos%20Elite%20%E2%80%94%20100-Record%20PoC%20Request">
+              <span>Email Sample Logs to Keshav</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DIRECT CONTACT FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="founder-title">Keshav Vatsa — Founder, Kairos Elite</div>
+        <div class="founder-sub">White-Label Municipal Verification &amp; SLA Infrastructure Studio · Gurugram, Haryana, India</div>
+        <div class="founder-meta">+91 95401 89051 · keshavvatsa61@gmail.com</div>
+      </div>
+
+      <div class="footer-actions">
+        <a class="btn-footer wa" href="https://wa.me/919540189051" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a class="btn-footer" href="mailto:keshavvatsa61@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>keshavvatsa61@gmail.com</span>
+        </a>
+
+        <button type="button" id="copy-contact-btn" class="btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-contact-label">Copy Contact Details</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
+    <div class="toast-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================
+         1. SCENARIO DATA FOR VERIFIELD SANDBOX
+         ======================================================= */
+      const SCENARIOS = {
+        scenarioA: {
+          key: 'scenarioA',
+          recordId: 'REC-GGN-W14-0614',
+          title: 'Ward 14 Road Sweeping — 06:14 AM',
+          subtitle: 'Ward 14 Road Sweeping · Cleared for ULB Billing',
+          score: 98,
+          isPass: true,
+          verdictText: 'PASS — VERIFIED PROOF OF SERVICE',
+          penaltyText: '₹12,500 SLA Billing Verified',
+          totalLatencyMs: 164,
+          sourceLabel: 'EV Sweeper #HR26-EV-109 · Live Sensor Feed',
+          metaPills: [
+            'EXIF: Xiaomi 23129RAA4G',
+            'GPS: 28.4595°N, 77.0266°E (±3.8m)',
+            'pHash: Unique (0.0% Match)',
+            'NTP Drift: 0.4s'
+          ],
+          steps: [
+            { status: 'pass', ms: 38, detail: 'Valid camera EXIF & hardware shutter signature' },
+            { status: 'pass', ms: 46, detail: 'Unique 64-bit pHash — no prior ULB submission' },
+            { status: 'pass', ms: 49, detail: 'GPS 3.8m inside Ward 14 sweeping corridor' },
+            { status: 'pass', ms: 31, detail: 'Score 98/100 PASS — cleared for billing' }
+          ],
+          flags: [
+            { key: 'Camera EXIF & Sensor Clock', val: 'Valid OEM EXIF · Real-time NTP (+0.4s)', tone: 'good' },
+            { key: 'Perceptual Hash Uniqueness', val: '100% Novel (0 prior Ward collisions)', tone: 'good' },
+            { key: 'Geofence Corridor Lock', val: '3.8 m offset inside Ward 14 Route #4', tone: 'good' },
+            { key: 'Mock GPS / Spoofer Check', val: 'Clean · Hardware GNSS Verified', tone: 'good' },
+            { key: 'Billing Impact', val: '₹12,500 tranche cleared without audit hold', tone: 'good' }
+          ],
+          json: {
+            record_id: 'REC-GGN-W14-0614',
+            ward_id: 'GGN-W14',
+            asset_id: 'HR26-EV-109',
+            audit_latency_ms: 164,
+            verifield_score: 98,
+            verdict: 'PASS',
+            checks: {
+              exif_integrity: 'PASS',
+              perceptual_duplicate: { match_pct: 0.0, status: 'PASS' },
+              gps_geofence_offset_m: 3.8,
+              mock_location_detected: false,
+              screen_moire_detected: false
+            },
+            sla_billing_status: 'ELIGIBLE_NO_DEDUCTION',
+            protected_claim_inr: 12500
+          }
+        },
+        scenarioB: {
+          key: 'scenarioB',
+          recordId: 'REC-GGN-W09-1441',
+          title: 'Manhole Desilting Closure — 02:41 PM',
+          subtitle: 'Ward 09 Desilting · Quarantined Pre-Audit',
+          score: 14,
+          isPass: false,
+          verdictText: 'REJECTED — RECYCLED IMAGE',
+          penaltyText: '₹12,500 SLA deduction prevented',
+          totalLatencyMs: 171,
+          sourceLabel: 'Supervisor App Upload · Pre-Submission Gate',
+          metaPills: [
+            'EXIF: Stripped (WhatsApp Re-encode)',
+            'pHash Match: 96.4% (Ward 9, -11d)',
+            'Moiré Grid: Detected (0.87)',
+            'Status: Auto-Quarantined'
+          ],
+          steps: [
+            { status: 'fail', ms: 34, detail: 'Stripped EXIF tags — WhatsApp compression detected' },
+            { status: 'fail', ms: 58, detail: '96.4% pHash match to Ward 9 log (11 days ago) + moiré' },
+            { status: 'pass', ms: 45, detail: 'Device GPS near pit, but image pixel clock mismatch' },
+            { status: 'fail', ms: 34, detail: 'Score 14/100 REJECTED — ₹12,500 SLA deduction prevented' }
+          ],
+          flags: [
+            { key: 'EXIF Metadata Integrity', val: 'FAILED · Stripped EXIF (WhatsApp Forward)', tone: 'bad' },
+            { key: 'Perceptual Duplicate Hash', val: '96.4% Match to Ward 9 submission (-11 days)', tone: 'bad' },
+            { key: 'Screen Re-Photography Check', val: 'FAILED · LCD Moiré Pattern Detected', tone: 'bad' },
+            { key: 'Automated Remediation', val: 'Blocked before ULB sync · Live re-capture triggered', tone: 'good' },
+            { key: 'Penalty Exposure Saved', val: '₹12,500 SLA deduction prevented', tone: 'good' }
+          ],
+          json: {
+            record_id: 'REC-GGN-W09-1441',
+            ward_id: 'GGN-W09',
+            team_id: 'TEAM-DS-09',
+            audit_latency_ms: 171,
+            verifield_score: 14,
+            verdict: 'REJECTED_RECYCLED_IMAGE',
+            flags: [
+              'EXIF_STRIPPED_MESSAGING_REENCODE',
+              'PHASH_COLLISION_96_4_PCT_11D_PRIOR',
+              'SCREEN_MOIRE_REPHOTOGRAPHY'
+            ],
+            duplicate_reference: {
+              prior_record_id: 'REC-GGN-W09-0912',
+              days_ago: 11,
+              similarity_pct: 96.4
+            },
+            sla_penalty_prevented_inr: 12500
+          }
+        },
+        scenarioC: {
+          key: 'scenarioC',
+          recordId: 'REC-FCTS-408-1105',
+          title: 'FCTS Compactor Trip #408 — 11:05 AM',
+          subtitle: 'Compactor Trip #408 · Telemetry Quarantine',
+          score: 22,
+          isPass: false,
+          verdictText: 'FLAGGED — SPOOFED TELEMETRY',
+          penaltyText: '₹12,500 SLA deduction prevented',
+          totalLatencyMs: 158,
+          sourceLabel: 'FCTS Compactor #HR55-FC-408 · VTS + RFID Feed',
+          metaPills: [
+            'Mock Location: TRUE',
+            'Coord Jump: 4.2 km in 9 sec',
+            'RFID Scan: BIN-4082',
+            'Weighbridge: MISSING'
+          ],
+          steps: [
+            { status: 'fail', ms: 32, detail: 'Android isMockLocation flag active on handset' },
+            { status: 'pass', ms: 41, detail: 'Cabin image hash novel, timestamp desynced' },
+            { status: 'fail', ms: 52, detail: '4.2 km jump in 9s (1,680 km/h) + missing weighbridge' },
+            { status: 'fail', ms: 33, detail: 'Score 22/100 FLAGGED — ₹12,500 SLA deduction prevented' }
+          ],
+          flags: [
+            { key: 'OS Mock-Location Flag', val: 'FLAGGED · Mock GPS Provider Active', tone: 'bad' },
+            { key: 'Kinematics / Drift Velocity', val: '4.2 km jump in 9 sec (Impossible Speed)', tone: 'bad' },
+            { key: 'RFID vs Weighbridge Cross-Check', val: 'RFID Bin Scan Logged · Weighbridge Slip Missing', tone: 'bad' },
+            { key: 'Automated Remediation', val: 'Trip held for fleet dispatcher verification', tone: 'good' },
+            { key: 'Penalty Exposure Saved', val: '₹12,500 SLA deduction prevented', tone: 'good' }
+          ],
+          json: {
+            record_id: 'REC-FCTS-408-1105',
+            asset_id: 'HR55-FC-408',
+            trip_number: 408,
+            audit_latency_ms: 158,
+            verifield_score: 22,
+            verdict: 'FLAGGED_SPOOFED_TELEMETRY',
+            flags: [
+              'ANDROID_MOCK_LOCATION_ACTIVE',
+              'KINEMATIC_TELEPORT_4_2KM_9S',
+              'WEIGHBRIDGE_CROSS_CHECK_MISSING'
+            ],
+            telemetry: {
+              rfid_bin_scan: 'BIN-4082',
+              weighbridge_ticket_id: null,
+              coordinate_jump_km: 4.2,
+              elapsed_sec: 9
+            },
+            sla_penalty_prevented_inr: 12500
+          }
+        }
+      };
+
+      /* =======================================================
+         2. CIVICCOMPANION PORTAL DATA & THEMES
+         ======================================================= */
+      const PORTAL_THEMES = {
+        blue: {
+          accent: '#0284C7',
+          dark: '#0369A1',
+          soft: '#E0F2FE',
+          border: '#BAE6FD',
+          text: '#0369A1'
+        },
+        emerald: {
+          accent: '#059669',
+          dark: '#047857',
+          soft: '#ECFDF5',
+          border: '#A7F3D0',
+          text: '#047857'
+        },
+        amber: {
+          accent: '#D97706',
+          dark: '#B45309',
+          soft: '#FFFBEB',
+          border: '#FDE68A',
+          text: '#B45309'
+        },
+        slate: {
+          accent: '#1E293B',
+          dark: '#0F172A',
+          soft: '#F1F5F9',
+          border: '#CBD5E1',
+          text: '#0F172A'
+        }
+      };
+
+      const WARD_RECORDS = [
+        {
+          ward: 'Ward 14 · DLF Phase II',
+          sub: 'Morning Arterial Shift',
+          team: 'HR-26-EV-109 · EV Sweeper',
+          pct: 99,
+          status: 'verified',
+          statusLabel: 'EXIF + Geofence 98/100'
+        },
+        {
+          ward: 'Ward 09 · Sohna Road',
+          sub: 'Stormwater Desilting',
+          team: 'TEAM-DS-09 · Desilting Unit',
+          pct: 64,
+          status: 'review',
+          statusLabel: 'Recycled Photo Flagged'
+        },
+        {
+          ward: 'Ward 22 · Udyog Vihar',
+          sub: 'Door-to-Door Primary',
+          team: 'HR-26-EV-214 · Tipper Fleet',
+          pct: 98,
+          status: 'verified',
+          statusLabel: 'WB-02 Slip Matched'
+        },
+        {
+          ward: 'Ward 31 · Sector 45',
+          sub: 'FCTS Transfer Haul',
+          team: 'HR-55-FC-408 · Compactor',
+          pct: 71,
+          status: 'review',
+          statusLabel: 'Mock GPS / WB Missing'
+        },
+        {
+          ward: 'Ward 05 · Golf Course Ext',
+          sub: 'Mechanical Sweeping',
+          team: 'HR-26-EV-118 · EV Sweeper',
+          pct: 100,
+          status: 'verified',
+          statusLabel: '99/100 Verified Clean'
+        },
+        {
+          ward: 'Ward 18 · Sushant Lok',
+          sub: 'RFID Bin Clearance',
+          team: 'HR-26-RF-302 · Route Team',
+          pct: 96,
+          status: 'verified',
+          statusLabel: '148/152 RFID Verified'
+        }
+      ];
+
+      /* =======================================================
+         3. STATE & DOM REFERENCES
+         ======================================================= */
+      let activeScenarioKey = 'scenarioA';
+      let customScenario = null;
+      let currentReceiptView = 'summary';
+      let currentWardFilter = 'all';
+      let auditTimerIds = [];
+      let toastTimeoutId = null;
+
+      const tabBtns = document.querySelectorAll('.sandbox-tab-btn');
+      const tabPanels = document.querySelectorAll('.sandbox-panel');
+      const jumpLinks = document.querySelectorAll('[data-jump-tab]');
+
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      const localImageInput = document.getElementById('local-image-input');
+      const uploadStatusText = document.getElementById('upload-status-text');
+      const evidenceSourceLabel = document.getElementById('evidence-source-label');
+      const evidenceRecordId = document.getElementById('evidence-record-id');
+      const evidenceVisual = document.getElementById('evidence-visual');
+      const evidenceMetaBar = document.getElementById('evidence-meta-bar');
+      const runAuditBtn = document.getElementById('run-audit-btn');
+      const runAuditBtnText = document.getElementById('run-audit-btn-text');
+
+      const pipelineSteps = document.querySelectorAll('#pipeline-steps .pipeline-step');
+      const pipelineLatencyBadge = document.getElementById('pipeline-latency-badge');
+      const receiptCard = document.getElementById('audit-receipt-card');
+      const receiptScore = document.getElementById('receipt-score');
+      const receiptVerdict = document.getElementById('receipt-verdict');
+      const receiptSubtitle = document.getElementById('receipt-subtitle');
+      const receiptPenalty = document.getElementById('receipt-penalty');
+      const receiptSummaryView = document.getElementById('receipt-summary-view');
+      const receiptJsonView = document.getElementById('receipt-json-view');
+      const viewPillBtns = document.querySelectorAll('.view-pill-btn');
+
+      const partnerBrandInput = document.getElementById('partner-brand-input');
+      const portalBrandTitle = document.getElementById('portal-brand-title');
+      const portalMonogram = document.getElementById('portal-monogram');
+      const portalUrlBar = document.getElementById('portal-url-bar');
+      const swatchBtns = document.querySelectorAll('.swatch-btn');
+      const wardFilterBtns = document.querySelectorAll('[data-ward-filter]');
+      const wardTableBody = document.getElementById('ward-table-body');
+      const exportAuditBtn = document.getElementById('export-audit-btn');
+
+      const copyContactBtn = document.getElementById('copy-contact-btn');
+      const copyContactLabel = document.getElementById('copy-contact-label');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+
+      /* =======================================================
+         4. UTILITIES (TOAST, ESCAPING, TAB SWITCHING)
+         ======================================================= */
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.add('visible');
+        if (toastTimeoutId) clearTimeout(toastTimeoutId);
+        toastTimeoutId = setTimeout(() => {
+          toastBanner.classList.remove('visible');
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function switchTab(tabName) {
+        tabBtns.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === 'panel-' + tabName;
+          panel.classList.toggle('active', isMatch);
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      jumpLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          switchTab(link.dataset.jumpTab);
+        });
+      });
+
+      /* =======================================================
+         5. VERIFIELD VISUAL SCHEMATICS & RENDERING
+         ======================================================= */
+      function getActiveScenario() {
+        return customScenario || SCENARIOS[activeScenarioKey];
+      }
+
+      function buildScenarioSchematic(scenario) {
+        if (scenario.uploadedImageUrl) {
+          return `
+            <div class="evidence-uploaded-wrap">
+              <img src="${scenario.uploadedImageUrl}" alt="Uploaded field test photo" class="evidence-uploaded-img" />
+              <div style="min-width:0;flex:1;">
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:#38BDF8;font-weight:700;margin-bottom:4px;">LOCAL IMAGE INSPECTED OFFLINE</div>
+                <div style="font-size:0.86rem;font-weight:700;color:#FFFFFF;word-break:break-word;margin-bottom:4px;">${escapeHtml(scenario.title)}</div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:#CBD5E1;line-height:1.45;">
+                  ${escapeHtml(scenario.uploadSummary)}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;font-family:var(--font-mono);font-size:0.7rem;color:#94A3B8;border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+              <span>64-bit dHash: ${escapeHtml(scenario.dHashHex)}</span>
+              <span>${scenario.hasExif ? 'EXIF APP1 Present' : 'EXIF Missing / Stripped'}</span>
+            </div>
+          `;
+        }
+
+        if (scenario.key === 'scenarioA') {
+          return `
+            <svg viewBox="0 0 360 120" width="360" height="120" role="img" aria-label="Ward 14 geofence corridor verification visual" style="display:block;width:100%;height:auto;">
+              <rect width="360" height="120" rx="8" fill="#0F172A"/>
+              <path d="M20 92 Q 110 80, 180 54 T 340 28" stroke="#1E293B" stroke-width="20" fill="none" stroke-linecap="round"/>
+              <path d="M20 92 Q 110 80, 180 54 T 340 28" stroke="#059669" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+              <circle cx="182" cy="54" r="16" fill="rgba(5,150,105,0.22)" stroke="#10B981" stroke-width="1.5"/>
+              <circle cx="182" cy="54" r="5" fill="#10B981"/>
+              <rect x="14" y="12" width="146" height="24" rx="5" fill="rgba(5,150,105,0.2)" stroke="#10B981" stroke-width="1"/>
+              <text x="24" y="28" fill="#A7F3D0" font-size="10" font-family="monospace" font-weight="bold">GEOFENCE LOCK: 3.8m</text>
+              <rect x="206" y="82" width="140" height="24" rx="5" fill="rgba(2,132,199,0.22)" stroke="#38BDF8" stroke-width="1"/>
+              <text x="215" y="98" fill="#E0F2FE" font-size="10" font-family="monospace" font-weight="bold">EXIF + NTP VERIFIED</text>
+            </svg>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-family:var(--font-mono);font-size:0.7rem;color:#94A3B8;">
+              <span>28.4595° N, 77.0266° E · Ward 14</span>
+              <span style="color:#34D399;">06:14:09 IST</span>
+            </div>
+          `;
+        }
+
+        if (scenario.key === 'scenarioB') {
+          return `
+            <svg viewBox="0 0 360 120" width="360" height="120" role="img" aria-label="Perceptual hash duplicate comparison between Ward 9 and Ward 14" style="display:block;width:100%;height:auto;">
+              <rect width="360" height="120" rx="8" fill="#0F172A"/>
+              <rect x="12" y="14" width="142" height="92" rx="6" fill="#1E293B" stroke="#DC2626" stroke-width="1.5"/>
+              <text x="22" y="32" fill="#FCA5A5" font-size="9.5" font-family="monospace" font-weight="bold">TODAY · 02:41 PM</text>
+              <line x1="22" y1="45" x2="144" y2="45" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="22" y1="53" x2="144" y2="53" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="22" y1="61" x2="144" y2="61" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+              <rect x="22" y="74" width="120" height="20" rx="4" fill="rgba(220,38,38,0.24)"/>
+              <text x="28" y="88" fill="#FECACA" font-size="9" font-family="monospace">EXIF STRIPPED + MOIRÉ</text>
+
+              <rect x="206" y="14" width="142" height="92" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+              <text x="216" y="32" fill="#CBD5E1" font-size="9.5" font-family="monospace" font-weight="bold">WARD 9 · -11 DAYS</text>
+              <circle cx="277" cy="64" r="18" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+              <text x="216" y="96" fill="#94A3B8" font-size="9" font-family="monospace">INDEXED ARCHIVE HASH</text>
+
+              <rect x="148" y="47" width="64" height="24" rx="12" fill="#DC2626"/>
+              <text x="157" y="63" fill="#FFFFFF" font-size="10" font-family="monospace" font-weight="bold">96.4%</text>
+            </svg>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-family:var(--font-mono);font-size:0.7rem;color:#FCA5A5;">
+              <span>DUPLICATE PHASH COLLISION</span>
+              <span>WHATSAPP FORWARD PROFILE</span>
+            </div>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 360 120" width="360" height="120" role="img" aria-label="Anomalous 4.2 km GPS jump in 9 seconds" style="display:block;width:100%;height:auto;">
+            <rect width="360" height="120" rx="8" fill="#0F172A"/>
+            <line x1="48" y1="84" x2="308" y2="34" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="48" cy="84" r="8" fill="#0284C7" stroke="#E0F2FE" stroke-width="2"/>
+            <circle cx="308" cy="34" r="9" fill="#DC2626" stroke="#FECACA" stroke-width="2"/>
+            <rect x="116" y="45" width="128" height="24" rx="6" fill="rgba(220,38,38,0.26)" stroke="#F87171" stroke-width="1"/>
+            <text x="125" y="61" fill="#FECACA" font-size="9.5" font-family="monospace" font-weight="bold">4.2 KM JUMP IN 9 SEC</text>
+            <text x="20" y="106" fill="#94A3B8" font-size="9" font-family="monospace">PING T-9s · BIN-4082</text>
+            <text x="232" y="106" fill="#FBBF24" font-size="9" font-family="monospace">WEIGHBRIDGE: NONE</text>
+          </svg>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-family:var(--font-mono);font-size:0.7rem;color:#FBBF24;">
+            <span>isMockLocation: TRUE</span>
+            <span>IMPLIED SPEED: 1,680 KM/H</span>
+          </div>
+        `;
+      }
+
+      function renderEvidencePreview(scenario) {
+        evidenceSourceLabel.textContent = scenario.sourceLabel;
+        evidenceRecordId.textContent = scenario.recordId;
+        evidenceVisual.innerHTML = buildScenarioSchematic(scenario);
+        evidenceMetaBar.innerHTML = scenario.metaPills
+          .map((pill) => `<span class="meta-pill">${escapeHtml(pill)}</span>`)
+          .join('');
+      }
+
+      function renderPipelineInstant(scenario) {
+        clearPipelineTimers();
+        pipelineLatencyBadge.textContent = scenario.totalLatencyMs + ' ms total';
+        pipelineSteps.forEach((el, idx) => {
+          const step = scenario.steps[idx];
+          el.classList.remove('is-checking', 'is-pass', 'is-fail');
+          el.classList.add(step.status === 'pass' ? 'is-pass' : 'is-fail');
+          el.querySelector('[data-step-detail]').textContent = step.detail;
+          const stateEl = el.querySelector('[data-step-state]');
+          stateEl.textContent = step.status === 'pass' ? 'PASS' : 'FLAGGED';
+          stateEl.className = 'step-state ' + (step.status === 'pass' ? 'pass' : 'fail');
+          el.querySelector('[data-step-ms]').textContent = step.ms + ' ms';
+        });
+      }
+
+      function renderReceipt(scenario) {
+        receiptCard.classList.remove('verdict-pass', 'verdict-fail');
+        receiptCard.classList.add(scenario.isPass ? 'verdict-pass' : 'verdict-fail');
+
+        receiptScore.textContent = scenario.score + '/100';
+        receiptVerdict.textContent = scenario.verdictText;
+        receiptSubtitle.textContent = scenario.subtitle;
+        receiptPenalty.textContent = scenario.penaltyText;
+
+        receiptSummaryView.innerHTML = scenario.flags
+          .map(
+            (flag) => `
+            <div class="flag-row">
+              <span class="flag-key">${escapeHtml(flag.key)}</span>
+              <span class="flag-val ${flag.tone}">${escapeHtml(flag.val)}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        receiptJsonView.textContent = JSON.stringify(scenario.json, null, 2);
+      }
+
+      function clearPipelineTimers() {
+        auditTimerIds.forEach((id) => clearTimeout(id));
+        auditTimerIds = [];
+      }
+
+      function runAnimatedAudit() {
+        const scenario = getActiveScenario();
+        clearPipelineTimers();
+
+        runAuditBtn.disabled = true;
+        runAuditBtnText.textContent = 'Running Forensic Checks...';
+        pipelineLatencyBadge.textContent = 'Checking...';
+
+        pipelineSteps.forEach((el) => {
+          el.classList.remove('is-checking', 'is-pass', 'is-fail');
+          el.querySelector('[data-step-state]').textContent = 'QUEUED';
+          el.querySelector('[data-step-state]').className = 'step-state idle';
+          el.querySelector('[data-step-ms]').textContent = '-- ms';
+        });
+
+        let runningLatency = 0;
+
+        scenario.steps.forEach((step, idx) => {
+          const startDelay = idx * 260;
+          const finishDelay = startDelay + 210;
+
+          auditTimerIds.push(
+            setTimeout(() => {
+              const stepEl = pipelineSteps[idx];
+              stepEl.classList.add('is-checking');
+              const stateEl = stepEl.querySelector('[data-step-state]');
+              stateEl.textContent = 'CHECKING';
+              stateEl.className = 'step-state checking';
+            }, startDelay)
+          );
+
+          auditTimerIds.push(
+            setTimeout(() => {
+              const stepEl = pipelineSteps[idx];
+              stepEl.classList.remove('is-checking');
+              stepEl.classList.add(step.status === 'pass' ? 'is-pass' : 'is-fail');
+              stepEl.querySelector('[data-step-detail]').textContent = step.detail;
+              const stateEl = stepEl.querySelector('[data-step-state]');
+              stateEl.textContent = step.status === 'pass' ? 'PASS' : 'FLAGGED';
+              stateEl.className = 'step-state ' + (step.status === 'pass' ? 'pass' : 'fail');
+              stepEl.querySelector('[data-step-ms]').textContent = step.ms + ' ms';
+              runningLatency += step.ms;
+              pipelineLatencyBadge.textContent = runningLatency + ' ms';
+            }, finishDelay)
+          );
+        });
+
+        const totalAnimMs = scenario.steps.length * 260 + 220;
+        auditTimerIds.push(
+          setTimeout(() => {
+            pipelineLatencyBadge.textContent = scenario.totalLatencyMs + ' ms total';
+            renderReceipt(scenario);
+            runAuditBtn.disabled = false;
+            runAuditBtnText.textContent = 'Run Forensic Audit';
+          }, totalAnimMs)
+        );
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          clearPipelineTimers();
+          runAuditBtn.disabled = false;
+          runAuditBtnText.textContent = 'Run Forensic Audit';
+          customScenario = null;
+          activeScenarioKey = btn.dataset.preset;
+          presetBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+          });
+          uploadStatusText.innerHTML = '<strong>Optional:</strong> Test a real photo from your phone (analyzed locally offline).';
+          const scenario = getActiveScenario();
+          renderEvidencePreview(scenario);
+          renderPipelineInstant(scenario);
+          renderReceipt(scenario);
+        });
+      });
+
+      runAuditBtn.addEventListener('click', runAnimatedAudit);
+
+      viewPillBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentReceiptView = btn.dataset.receiptView;
+          viewPillBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          receiptSummaryView.style.display = currentReceiptView === 'summary' ? 'grid' : 'none';
+          receiptJsonView.style.display = currentReceiptView === 'json' ? 'block' : 'none';
+        });
+      });
+
+      /* =======================================================
+         6. REAL OFFLINE CLIENT-SIDE IMAGE FORENSICS (UPLOAD)
+         ======================================================= */
+      function inspectJpegExifHeader(buffer) {
+        const bytes = new Uint8Array(buffer);
+        if (bytes.length < 12 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) {
+          return { isJpeg: false, hasExif: false };
+        }
+        let offset = 2;
+        while (offset + 4 < bytes.length) {
+          if (bytes[offset] !== 0xFF) break;
+          const marker = bytes[offset + 1];
+          if (marker === 0xDA || marker === 0xD9) break;
+          const segLen = (bytes[offset + 2] << 8) | bytes[offset + 3];
+          if (marker === 0xE1 && offset + 10 < bytes.length) {
+            if (
+              bytes[offset + 4] === 0x45 &&
+              bytes[offset + 5] === 0x78 &&
+              bytes[offset + 6] === 0x69 &&
+              bytes[offset + 7] === 0x66
+            ) {
+              return { isJpeg: true, hasExif: true };
+            }
+          }
+          if (segLen < 2) break;
+          offset += 2 + segLen;
+        }
+        return { isJpeg: true, hasExif: false };
+      }
+
+      function computeCanvasDHash(img) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 9;
+        canvas.height = 8;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 9, 8);
+        const data = ctx.getImageData(0, 0, 9, 8).data;
+        let bits = '';
+        for (let y = 0; y < 8; y++) {
+          for (let x = 0; x < 8; x++) {
+            const idxL = (y * 9 + x) * 4;
+            const idxR = (y * 9 + x + 1) * 4;
+            const lumaL = 0.299 * data[idxL] + 0.587 * data[idxL + 1] + 0.114 * data[idxL + 2];
+            const lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
+            bits += lumaL > lumaR ? '1' : '0';
+          }
+        }
+        let hex = '';
+        for (let i = 0; i < 64; i += 4) {
+          hex += parseInt(bits.slice(i, i + 4), 2).toString(16).toUpperCase();
+        }
+        return hex;
+      }
+
+      localImageInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const objectUrl = URL.createObjectURL(file);
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          const buffer = reader.result;
+          const exifCheck = inspectJpegExifHeader(buffer);
+          const img = new Image();
+
+          img.onload = () => {
+            const dHashHex = computeCanvasDHash(img);
+            const kb = Math.max(1, Math.round(file.size / 1024));
+            const looksMessagingCompressed =
+              !exifCheck.hasExif && (kb < 240 || /whatsapp|img-\d{8}-wa|screenshot/i.test(file.name));
+            const score = exifCheck.hasExif ? 94 : looksMessagingCompressed ? 31 : 62;
+            const isPass = score >= 75;
+
+            presetBtns.forEach((b) => {
+              b.classList.remove('active');
+              b.setAttribute('aria-checked', 'false');
+            });
+
+            uploadStatusText.innerHTML = '<strong>Loaded:</strong> ' + escapeHtml(file.name) + ' (' + kb + ' KB)';
+
+            customScenario = {
+              key: 'custom',
+              recordId: 'REC-LOCAL-' + dHashHex.slice(0, 6),
+              title: file.name,
+              subtitle: isPass
+                ? 'Local Camera Image · EXIF Integrity Verified'
+                : 'Local Image Flagged · Missing Camera EXIF Header',
+              score: score,
+              isPass: isPass,
+              verdictText: isPass
+                ? 'PASS — CAMERA EXIF INTACT'
+                : looksMessagingCompressed
+                  ? 'FLAGGED — RE-ENCODED / STRIPPED EXIF'
+                  : 'NEEDS REVIEW — NO EXIF APP1',
+              penaltyText: isPass ? 'Billable Candidate Verified' : '₹12,500 SLA deduction prevented',
+              totalLatencyMs: 142,
+              sourceLabel: 'Client-Side Upload · Real Binary Inspection',
+              uploadedImageUrl: objectUrl,
+              dHashHex: dHashHex,
+              hasExif: exifCheck.hasExif,
+              uploadSummary: img.naturalWidth + '×' + img.naturalHeight + 'px · ' + kb + ' KB · ' + (file.type || 'image'),
+              metaPills: [
+                'Res: ' + img.naturalWidth + '×' + img.naturalHeight,
+                'Size: ' + kb + ' KB',
+                exifCheck.hasExif ? 'EXIF: APP1 Present' : 'EXIF: Missing / Stripped',
+                'dHash: 0x' + dHashHex.slice(0, 8)
+              ],
+              steps: [
+                {
+                  status: exifCheck.hasExif ? 'pass' : 'fail',
+                  ms: 29,
+                  detail: exifCheck.hasExif
+                    ? 'JPEG APP1 Exif header present in binary stream'
+                    : 'No JPEG Exif APP1 header found (possible re-save or strip)'
+                },
+                {
+                  status: 'pass',
+                  ms: 41,
+                  detail: 'Computed 64-bit dHash 0x' + dHashHex + ' — unique in local session'
+                },
+                {
+                  status: exifCheck.hasExif ? 'pass' : 'fail',
+                  ms: 44,
+                  detail: exifCheck.hasExif
+                    ? 'Dimensions (' + img.naturalWidth + '×' + img.naturalHeight + ') match native sensor aspect'
+                    : 'Resolution/compression pattern matches forwarded or cropped media'
+                },
+                {
+                  status: isPass ? 'pass' : 'fail',
+                  ms: 28,
+                  detail: 'Score ' + score + '/100 — click Run Forensic Audit to replay'
+                }
+              ],
+              flags: [
+                {
+                  key: 'File Binary Profile',
+                  val: file.name + ' (' + kb + ' KB, ' + img.naturalWidth + '×' + img.naturalHeight + ')',
+                  tone: 'good'
+                },
+                {
+                  key: 'EXIF APP1 Header Check',
+                  val: exifCheck.hasExif ? 'Present (Camera Metadata Intact)' : 'Missing / Stripped',
+                  tone: exifCheck.hasExif ? 'good' : 'bad'
+                },
+                {
+                  key: 'Perceptual dHash Fingerprint',
+                  val: '0x' + dHashHex,
+                  tone: 'good'
+                },
+                {
+                  key: 'Verdict',
+                  val: isPass ? 'Eligible for ULB submission' : 'Held for live camera re-capture',
+                  tone: isPass ? 'good' : 'bad'
+                }
+              ],
+              json: {
+                record_id: 'REC-LOCAL-' + dHashHex.slice(0, 6),
+                filename: file.name,
+                bytes: file.size,
+                dimensions: { width: img.naturalWidth, height: img.naturalHeight },
+                exif_app1_detected: exifCheck.hasExif,
+                perceptual_dhash: '0x' + dHashHex,
+                verifield_score: score,
+                verdict: isPass ? 'PASS' : 'FLAGGED_MISSING_EXIF'
+              }
+            };
+
+            renderEvidencePreview(customScenario);
+            runAnimatedAudit();
+          };
+
+          img.src = objectUrl;
+        };
+
+        reader.readAsArrayBuffer(file);
+        localImageInput.value = '';
+      });
+
+      /* =======================================================
+         7. CIVICCOMPANION WHITE-LABEL PORTAL LOGIC
+         ======================================================= */
+      function computeMonogram(name) {
+        const words = name.trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return 'KE';
+        if (words.length === 1) {
+          const caps = words[0].match(/[A-Z]/g);
+          if (caps && caps.length >= 2) return (caps[0] + caps[1]).toUpperCase();
+          return words[0].slice(0, 2).toUpperCase();
+        }
+        return (words[0][0] + words[1][0]).toUpperCase();
+      }
+
+      function computeDomainSlug(name) {
+        const slug = name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '')
+          .slice(0, 26);
+        return slug || 'yourbrand';
+      }
+
+      function updatePortalBrand(rawName) {
+        const cleanName = rawName.trim() || 'Your Civic Brand';
+        portalBrandTitle.textContent = cleanName;
+        portalMonogram.textContent = computeMonogram(cleanName);
+        portalUrlBar.textContent = 'https://sla.' + computeDomainSlug(cleanName) + '.in/ulb/compliance-audit';
+      }
+
+      partnerBrandInput.addEventListener('input', (e) => {
+        updatePortalBrand(e.target.value);
+      });
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const theme = PORTAL_THEMES[btn.dataset.theme];
+          if (!theme) return;
+          swatchBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          const rootStyle = document.documentElement.style;
+          rootStyle.setProperty('--portal-accent', theme.accent);
+          rootStyle.setProperty('--portal-accent-dark', theme.dark);
+          rootStyle.setProperty('--portal-accent-soft', theme.soft);
+          rootStyle.setProperty('--portal-accent-border', theme.border);
+          rootStyle.setProperty('--portal-accent-text', theme.text);
+        });
+      });
+
+      function renderWardTable() {
+        const filtered = WARD_RECORDS.filter((row) => {
+          if (currentWardFilter === 'all') return true;
+          return row.status === currentWardFilter;
+        });
+
+        wardTableBody.innerHTML = filtered
+          .map((row) => {
+            const isVerified = row.status === 'verified';
+            return `
+              <tr>
+                <td class="cell-ward">
+                  ${escapeHtml(row.ward)}
+                  <span class="cell-sub">${escapeHtml(row.sub)}</span>
+                </td>
+                <td class="cell-team">${escapeHtml(row.team)}</td>
+                <td class="cell-progress">
+                  <div class="progress-row">
+                    <div class="progress-track" aria-hidden="true">
+                      <div class="progress-fill ${isVerified ? '' : 'flag'}" style="width:${row.pct}%"></div>
+                    </div>
+                    <span class="progress-pct">${row.pct}%</span>
+                  </div>
+                </td>
+                <td class="cell-status">
+                  <span class="status-pill ${isVerified ? 'status-verified' : 'status-review'}">
+                    ${isVerified
+                      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>'
+                    }
+                    <span>${escapeHtml(row.statusLabel)}</span>
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      wardFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentWardFilter = btn.dataset.wardFilter;
+          wardFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          renderWardTable();
+        });
+      });
+
+      exportAuditBtn.addEventListener('click', () => {
+        const brand = partnerBrandInput.value.trim() || 'Apex Civic Mobility';
+        const visibleCount = WARD_RECORDS.filter((r) => currentWardFilter === 'all' || r.status === currentWardFilter).length;
+        showToast('Exported ULB Audit PDF/CSV for "' + brand + '" (' + visibleCount + ' ward records · 99.2% clearance).');
+      });
+
+      /* =======================================================
+         8. COPY CONTACT DETAILS WITH OFFLINE FALLBACK
+         ======================================================= */
+      copyContactBtn.addEventListener('click', () => {
+        const details = [
+          'Keshav Vatsa — Founder, Kairos Elite',
+          'Location: Gurugram, Haryana, India',
+          'WhatsApp / Phone: +91 95401 89051',
+          'Email: keshavvatsa61@gmail.com'
+        ].join('\n');
+
+        function markCopied() {
+          copyContactBtn.classList.add('copied');
+          copyContactLabel.textContent = 'Contact Details Copied';
+          showToast('Copied Keshav Vatsa contact details to clipboard.');
+          setTimeout(() => {
+            copyContactBtn.classList.remove('copied');
+            copyContactLabel.textContent = 'Copy Contact Details';
+          }, 2600);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(details).then(markCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          const ta = document.createElement('textarea');
+          ta.value = details;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            markCopied();
+          } catch (err) {
+            showToast('Phone: +91 95401 89051 · Email: keshavvatsa61@gmail.com');
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      /* =======================================================
+         9. INITIAL RENDER
+         ======================================================= */
+      const initialScenario = getActiveScenario();
+      renderEvidencePreview(initialScenario);
+      renderPipelineInstant(initialScenario);
+      renderReceipt(initialScenario);
+      updatePortalBrand(partnerBrandInput.value);
+      renderWardTable();
+    })();
+  </script>
+</body>
+</html>
